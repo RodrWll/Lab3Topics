@@ -1,0 +1,152 @@
+<?xml version="1.0"?>
+<robot name="arm_bot">
+
+	<!-- Link raíz del mundo, referencia fija para el robot -->
+	<link name="world"/>
+
+	<!-- Base del robot, primer eslabón físico conectado al mundo -->
+	<link name="base_link">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0" />
+			<geometry>
+				<mesh filename="package://arm_description/meshes/base.stl" scale="0.001 0.001 0.001"/>
+			</geometry>
+			<material name="lima">
+				<color rgba="0.612 1.0 0.475 1.0"/>
+			</material>
+		</visual>
+		<collision>
+			<origin rpy="0 0 0" xyz="0 0 0" />
+			<geometry>
+				<mesh filename="package://arm_description/meshes/base.stl" scale="0.001 0.001 0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<!-- Primer eslabón del brazo, conectado a la base mediante una articulación -->
+	<link name="link_1">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0" />
+			<geometry>
+				<mesh filename="package://arm_description/meshes/link_1.stl" scale="0.001 0.001 0.001"/>
+			</geometry>
+			<material name="white">
+				<color rgba="1.0 1.0 1.0 1.0"/>
+			</material>
+		</visual>
+		<collision>
+			<origin rpy="0 0 0" xyz="0 0 0" />
+			<geometry>
+				<mesh filename="package://arm_description/meshes/link_1.stl" scale="0.001 0.001 0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<!-- Segundo eslabón del brazo, conectado a link_1 mediante joint_2 -->
+	<link name="link_2">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://arm_description/meshes/link_2.stl" scale="0.001 0.001 0.001"/>
+			</geometry>
+			<material name="gray">
+				<color rgba="0.7 0.7 0.7 1.0"/>
+			</material>
+		</visual>
+		<collision>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://arm_description/meshes/link_2.stl" scale="0.001 0.001 0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<!-- Tercer eslabón del brazo, conectado a link_2 mediante joint_3 -->
+	<link name="link_3">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://arm_description/meshes/link_3.stl" scale="0.001 0.001 0.001"/>
+			</geometry>
+			<material name="blue">
+				<color rgba="0.2 0.4 1.0 1.0"/>
+			</material>
+		</visual>
+		<collision>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://arm_description/meshes/link_3.stl" scale="0.001 0.001 0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<!-- Cuarto eslabón del brazo, conectado a link_3 mediante joint_4 -->
+	<link name="link_4">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://arm_description/meshes/link_4.stl" scale="0.001 0.001 0.001"/>
+			</geometry>
+			<material name="green">
+				<color rgba="0.3 1.0 0.3 1.0"/>
+			</material>
+		</visual>
+		<collision>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://arm_description/meshes/link_4.stl" scale="0.001 0.001 0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+
+
+	<!-- Articulación fija que conecta el mundo con la base del robot -->
+	<joint name="virtual_joint" type="fixed">
+		<parent link="world"/>
+		<child link="base_link"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<!-- Articulación revoluta que conecta la base con el primer eslabón del brazo.
+	     Permite el movimiento rotacional de link_1 respecto a base_link alrededor del eje Z. -->
+	<joint name="joint_1" type="revolute">
+		<parent link="base_link"/>
+		<child link="link_1"/>
+		<origin rpy="0 0 0" xyz="0 -0.019611 0.05134"/>
+		<axis xyz="0 0 1"/>
+		<limit lower="-1.5708" upper="1.5708" effort="30.0" velocity="10.0"/>
+	</joint>
+
+	<!-- Articulación revoluta que conecta link_1 con link_2.
+	     Cambia la posición de la unión modificando xyz y rpy según corresponda. -->
+	<joint name="joint_2" type="revolute">
+		<parent link="link_1"/>
+		<child link="link_2"/>
+		<origin rpy="0 0 0" xyz="0 0 0.0485"/> <!-- MODIFICAR xyz/rpy SEGÚN NECESARIO -->
+		<axis xyz="0 0 1"/>
+		<limit lower="-1.5708" upper="1.5708" effort="30.0" velocity="10.0"/>
+	</joint>
+
+	<!-- Articulación revoluta que conecta link_2 con link_3.
+	     Cambia la posición de la unión modificando xyz y rpy según corresponda. -->
+	<joint name="joint_3" type="revolute">
+		<parent link="link_2"/>
+		<child link="link_3"/>
+		<origin rpy="0 0 0" xyz="0 0 0.0986"/> <!-- MODIFICAR xyz/rpy SEGÚN NECESARIO -->
+		<axis xyz="0 0 1"/>
+		<limit lower="-1.5708" upper="1.5708" effort="30.0" velocity="10.0"/>
+	</joint>
+
+	<!-- Articulación revoluta que conecta link_3 con link_4.
+	     Cambia la posición de la unión modificando xyz y rpy según corresponda. -->
+	<joint name="joint_4" type="revolute">
+		<parent link="link_3"/>
+		<child link="link_4"/>
+		<origin rpy="0 0 0" xyz="0 0 0.0986"/> <!-- MODIFICAR xyz/rpy SEGÚN NECESARIO -->
+		<axis xyz="0 0 1"/>
+		<limit lower="-1.5708" upper="1.5708" effort="30.0" velocity="10.0"/>
+	</joint>
+
+
+</robot>
